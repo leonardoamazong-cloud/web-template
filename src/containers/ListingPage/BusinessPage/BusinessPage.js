@@ -198,6 +198,7 @@ const BusinessPage = props => {
         { key: 'facebook', label: 'Facebook' },
         { key: 'instagram', label: 'Instagram' },
         { key: 'tiktok', label: 'TikTok' },
+        { key: 'youtube', label: 'YouTube' },
       ]
         .map(s => ({ ...s, url: f(s.key) }))
         .filter(s => !!s.url)

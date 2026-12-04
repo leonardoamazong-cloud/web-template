@@ -27,6 +27,7 @@ export const BUSINESS_FIELD_KEYS = {
   facebook: 'facebook',
   instagram: 'instagram',
   tiktok: 'tiktok',
+  youtube: 'youtube',
   youtubeVideo: 'youtubeVideo',
 };
 

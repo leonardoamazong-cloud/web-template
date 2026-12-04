@@ -15,7 +15,7 @@ export const PLAN_PRO = 'pro';
 // Business page listing fields that depend on the plan
 export const WEBSITE_FIELD_KEY = 'website';
 export const VIDEO_FIELD_KEY = 'youtubeVideo';
-export const SOCIAL_FIELD_KEYS = ['facebook', 'instagram', 'tiktok'];
+export const SOCIAL_FIELD_KEYS = ['facebook', 'instagram', 'tiktok', 'youtube'];
 
 // Fields that may contain links (all others are checked for links and links are hidden)
 export const LINK_FIELD_KEYS = [WEBSITE_FIELD_KEY, VIDEO_FIELD_KEY, ...SOCIAL_FIELD_KEYS];
