@@ -629,6 +629,7 @@
   "LimitedAccessBanner.logout": "Abmelden",
   "LimitedAccessBanner.message": "Du bist als {firstName} {lastName} angemeldet. Du hast eingeschränkte Zugriffsrechte. Du kannst keine Auszahlungsdetails hinzufügen, keine Transaktionen starten, sie nicht weiterführen und keine Nachrichten im Namen der Nutzer:innen senden.",
   "ListingCard.author": "{authorName}",
+  "ListingCard.featured": "Featured",
   "ListingCard.perUnit": "{unitType, select, day {pro Tag} night {pro Nacht} hour {pro Stunde} other {}}",
   "ListingCard.price": "{priceValue} {pricePerUnit}",
   "ListingCard.priceStartingFrom": "Ab {priceValue} {pricePerUnit}",

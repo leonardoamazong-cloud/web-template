@@ -629,6 +629,7 @@
   "LimitedAccessBanner.logout": "Cerrar sesión",
   "LimitedAccessBanner.message": "Has iniciado sesión como {firstName} {lastName}. Tienes derechos de acceso limitados. No puedes añadir datos de cobro, iniciar transacciones, hacerlas avanzar ni enviar mensajes en nombre de este usuario.",
   "ListingCard.author": "{authorName}",
+  "ListingCard.featured": "Featured",
   "ListingCard.perUnit": "{unitType, select, day {por día} night {por noche} hour {por hora} other {}}",
   "ListingCard.price": "{priceValue} {pricePerUnit}",
   "ListingCard.priceStartingFrom": "Desde {priceValue} {pricePerUnit}",

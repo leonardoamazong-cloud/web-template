@@ -4,6 +4,8 @@ import classNames from 'classnames';
 import { propTypes } from '../../../util/types';
 import { ListingCard, PaginationLinks } from '../../../components';
 
+import { featuredFirst, getUserPlan } from '../../../util/plans';
+
 import css from './SearchResultsPanel.module.css';
 
 /**
@@ -68,13 +70,14 @@ const SearchResultsPanel = props => {
   return (
     <div className={classes}>
       <ul className={isMapVariant ? css.listingCardsMapVariant : css.listingCards}>
-        {listings.map(l => (
+        {(isMapVariant ? featuredFirst(listings) : listings).map(l => (
           <li key={l.id.uuid} className={css.resultItem}>
             <ListingCard
               className={css.listingCard}
               listing={l}
               renderSizes={cardRenderSizes(isMapVariant)}
               setActiveListing={setActiveListing}
+              featured={getUserPlan(l.author).featured}
             />
           </li>
         ))}

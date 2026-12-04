@@ -8,6 +8,7 @@ import { ensureListing } from '../../../util/data';
 import { isPriceVariationsEnabled } from '../../../util/configHelpers';
 
 import { getCategoryColor } from '../CategoryTabs/categoryColors';
+import { getUserPlan } from '../../../util/plans';
 import { CategoryIcon } from './categoryIcons';
 import css from './SearchMapPriceLabel.module.css';
 
@@ -95,8 +96,12 @@ class SearchMapPriceLabel extends Component {
         ? { '--markerBg': categoryColor.bg, '--markerText': categoryColor.text }
         : null;
 
+    // Sellers on the Pro plan get a larger marker with a star
+    const isFeatured = getUserPlan(listing?.author).featured;
+
     const classes = classNames(rootClassName || css.root, className);
     const priceLabelClasses = classNames(css.priceLabel, {
+      [css.featuredLabel]: showName && isFeatured,
       [css.mapLabelActive]: isActive,
       [css.noPriceSetLabel]: !formattedPrice && !showName,
       [css.nameLabel]: showName,
@@ -120,7 +125,14 @@ class SearchMapPriceLabel extends Component {
         <div className={css.caretShadow} />
         <div className={priceLabelClasses} title={showName ? nameLabel : undefined}>
           {showName ? (
-            <CategoryIcon categoryId={publicData?.categoryLevel1} className={css.categoryIcon} />
+            <>
+              <CategoryIcon categoryId={publicData?.categoryLevel1} className={css.categoryIcon} />
+              {isFeatured ? (
+                <span className={css.featuredStar} aria-hidden="true">
+                  ★
+                </span>
+              ) : null}
+            </>
           ) : (
             priceMessage
           )}

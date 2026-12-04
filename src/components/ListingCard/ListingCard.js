@@ -5,7 +5,7 @@ import classNames from 'classnames';
 
 import { useConfiguration } from '../../context/configurationContext';
 
-import { useIntl } from '../../util/reactIntl';
+import { FormattedMessage, useIntl } from '../../util/reactIntl';
 import { requireListingImage } from '../../util/configHelpers';
 import { lazyLoadWithDimensions } from '../../util/uiHelpers';
 import { createSlug } from '../../util/urlHelpers';
@@ -93,6 +93,7 @@ const ListingCardImage = props => {
  * @param {string?} props.renderSizes for img/srcset
  * @param {Function?} props.setActiveListing
  * @param {boolean?} props.showAuthorInfo
+ * @param {boolean?} props.featured show the "Featured" badge (seller on the Pro plan)
  * @returns {JSX.Element} listing card to be used in search result panel etc.
  */
 export const ListingCard = props => {
@@ -108,6 +109,7 @@ export const ListingCard = props => {
     renderSizes,
     setActiveListing,
     showAuthorInfo = true,
+    featured = false,
     lazyLoadImage = true,
   } = props;
 
@@ -187,6 +189,11 @@ export const ListingCard = props => {
           {showListingImage && (
             <div className={classNames(css.title, { [css.lightText]: darkMode })}>
               {titleFormatted}
+              {featured ? (
+                <span className={css.featuredBadge}>
+                  <FormattedMessage id="ListingCard.featured" />
+                </span>
+              ) : null}
             </div>
           )}
           {showAuthorInfo ? (

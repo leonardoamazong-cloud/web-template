@@ -458,7 +458,7 @@ export const loadData = (params, search, config) => (dispatch, getState, sdk) =>
         `publicData.${BUSINESS_CATEGORIES_KEY}`,
         'publicData.isyeriAdi',
       ],
-      'fields.user': ['profile.displayName', 'profile.abbreviatedName'],
+      'fields.user': ['profile.displayName', 'profile.abbreviatedName', 'profile.metadata'],
       'fields.image': [
         'variants.scaled-small',
         'variants.scaled-medium',
