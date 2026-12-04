@@ -65,3 +65,10 @@
   margin-top: auto;
   background-color: transparent;
 }
+
+/* Product selected on the map */
+.resultItemHighlighted {
+  border-radius: 12px;
+  outline: 3px solid var(--marketplaceColor);
+  outline-offset: 6px;
+}

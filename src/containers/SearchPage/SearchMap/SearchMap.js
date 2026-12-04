@@ -9,7 +9,7 @@ import { createSlug } from '../../../util/urlHelpers';
 import { propTypes } from '../../../util/types';
 import { obfuscatedCoordinates, getMapProviderApiAccess } from '../../../util/maps';
 
-import { hasParentWithClassName } from './SearchMap.helpers.js';
+import { hasParentWithClassName, spreadOverlappingListings } from './SearchMap.helpers.js';
 import * as searchMapMapbox from './SearchMapWithMapbox';
 import * as searchMapGoogleMaps from './SearchMapWithGoogleMaps';
 import ReusableMapContainer from './ReusableMapContainer';
@@ -104,6 +104,12 @@ export class SearchMapComponent extends Component {
    * @param {Object|Array} listings single listing or array of listings
    */
   onListingClicked(listings) {
+    // On the search page a marker click selects the product in the list next to the map
+    const listing = Array.isArray(listings) ? listings[0] : listings;
+    if (this.props.onSelectListing && listing) {
+      this.props.onSelectListing(listing);
+      return;
+    }
     this.setState({ infoCardOpen: listings });
   }
 
@@ -160,9 +166,12 @@ export class SearchMapComponent extends Component {
 
     const listingsArray = originalListings || [];
     const listingsWithLocation = listingsArray.filter(l => !!l.attributes.geolocation);
-    const listings = config.maps.fuzzy.enabled
-      ? withCoordinatesObfuscated(listingsWithLocation, config.maps.fuzzy.offset)
-      : listingsWithLocation;
+    // Every product gets its own marker (products at the same spot are spread around it)
+    const listings = spreadOverlappingListings(
+      config.maps.fuzzy.enabled
+        ? withCoordinatesObfuscated(listingsWithLocation, config.maps.fuzzy.offset)
+        : listingsWithLocation
+    );
     const infoCardOpen = this.state.infoCardOpen;
 
     const forceUpdateHandler = () => {

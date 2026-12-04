@@ -91,13 +91,18 @@ class SearchMapPriceLabel extends Component {
       publicData?.categoryLevel1,
       config.categoryConfiguration?.categories
     );
-    const colorStyle =
-      showName && categoryColor
-        ? { '--markerBg': categoryColor.bg, '--markerText': categoryColor.text }
-        : null;
+    const colorStyle = categoryColor
+      ? { '--markerBg': categoryColor.bg, '--markerText': categoryColor.text }
+      : null;
 
     // Sellers on the Pro plan get a larger marker with a star
     const isFeatured = getUserPlan(listing?.author).featured;
+
+    // Products are shown on the map with their own photo
+    const variants = currentListing?.images?.[0]?.attributes?.variants || {};
+    const photoVariant =
+      variants['listing-card'] || variants['scaled-small'] || Object.values(variants)[0];
+    const photoUrl = photoVariant?.url;
 
     const classes = classNames(rootClassName || css.root, className);
     const priceLabelClasses = classNames(css.priceLabel, {
@@ -119,10 +124,26 @@ class SearchMapPriceLabel extends Component {
       <button
         className={classes}
         onClick={() => onListingClicked(currentListing)}
-        aria-label={ariaLabel}
+        aria-label={photoUrl ? title : ariaLabel}
         style={colorStyle}
       >
         <div className={css.caretShadow} />
+        {photoUrl ? (
+          <div
+            className={classNames(css.photoLabel, {
+              [css.photoLabelActive]: isActive,
+              [css.photoLabelFeatured]: isFeatured,
+            })}
+            title={title}
+          >
+            <img className={css.photo} src={photoUrl} alt="" />
+            {isFeatured ? (
+              <span className={css.featuredStar} aria-hidden="true">
+                ★
+              </span>
+            ) : null}
+          </div>
+        ) : (
         <div className={priceLabelClasses} title={showName ? nameLabel : undefined}>
           {showName ? (
             <>
@@ -137,6 +158,7 @@ class SearchMapPriceLabel extends Component {
             priceMessage
           )}
         </div>
+        )}
         <div className={classNames(caretClasses, { [css.nameCaret]: showName })} />
       </button>
     );

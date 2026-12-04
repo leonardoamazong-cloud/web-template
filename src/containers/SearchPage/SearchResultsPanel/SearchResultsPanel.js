@@ -34,6 +34,7 @@ const SearchResultsPanel = props => {
     listingTypeParam,
     intl,
     sellerPagesByListing,
+    highlightedListingId,
   } = props;
   const classes = classNames(rootClassName || css.root, className);
   const pageName = listingTypeParam ? 'SearchPageWithListingType' : 'SearchPage';
@@ -72,7 +73,13 @@ const SearchResultsPanel = props => {
     <div className={classes}>
       <ul className={isMapVariant ? css.listingCardsMapVariant : css.listingCards}>
         {(isMapVariant ? featuredFirst(listings) : listings).map(l => (
-          <li key={l.id.uuid} className={css.resultItem}>
+          <li
+            key={l.id.uuid}
+            id={`result-${l.id.uuid}`}
+            className={classNames(css.resultItem, {
+              [css.resultItemHighlighted]: l.id.uuid === highlightedListingId,
+            })}
+          >
             <ListingCard
               className={css.listingCard}
               listing={l}

@@ -72,7 +72,9 @@ export class SearchPageComponent extends Component {
   constructor(props) {
     super(props);
 
+    this.handleSelectListingFromMap = this.handleSelectListingFromMap.bind(this);
     this.state = {
+      highlightedListingId: null,
       isSearchMapOpenOnMobile: false,
       isMobileModalOpen: false,
       currentQueryParams: validUrlQueryParamsFromProps(props),
@@ -94,6 +96,22 @@ export class SearchPageComponent extends Component {
 
     // Category tabs
     this.handleSelectCategory = this.handleSelectCategory.bind(this);
+  }
+
+  /**
+   * A product marker was clicked on the map: highlight that product in the list next to the map
+   * and scroll the list to it. Clicking the card in the list then opens the seller's page.
+   * @param {Object} listing
+   */
+  handleSelectListingFromMap(listing) {
+    const id = listing?.id?.uuid;
+    if (!id) {
+      return;
+    }
+    this.setState({ highlightedListingId: id });
+    this.props.onActivateListing(listing.id);
+    const el = typeof document !== 'undefined' ? document.getElementById(`result-${id}`) : null;
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   /**
@@ -532,6 +550,7 @@ export class SearchPageComponent extends Component {
                   listingTypeParam={listingTypePathParam}
                   intl={intl}
                   sellerPagesByListing={this.props.sellerPagesByListing}
+                  highlightedListingId={this.state.highlightedListingId}
                 />
               </div>
             )}
@@ -556,6 +575,7 @@ export class SearchPageComponent extends Component {
                   location={location}
                   listings={listings || []}
                   sellerPagesByListing={this.props.sellerPagesByListing}
+                  onSelectListing={this.handleSelectListingFromMap}
                   onMapMoveEnd={this.onMapMoveEnd}
                   onCloseAsModal={() => {
                     onManageDisableScrolling('SearchPage_map', false);

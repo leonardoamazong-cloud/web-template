@@ -35,3 +35,32 @@ export const groupedByCoordinates = mapListings => {
 export const reducedToArray = mapListings => {
   return Object.values(mapListings).reduce((acc, listing) => acc.concat([listing]), []);
 };
+
+// Distance (in degrees, ~150 m) used to spread products that share the same location
+const SPREAD_RADIUS = 0.0015;
+
+/**
+ * Products of one seller usually share the seller's location. Instead of one grouped marker,
+ * place them in a small circle around that point so every product gets its own marker.
+ *
+ * @param {Array} listings listings with geolocation
+ * @return {Array} listings (copies with adjusted geolocation where needed)
+ */
+export const spreadOverlappingListings = listings => {
+  const groups = groupedByCoordinates(listings);
+  return Object.values(groups).reduce((acc, group) => {
+    if (group.length === 1) {
+      return acc.concat(group);
+    }
+    const spread = group.map((l, i) => {
+      const g = l.attributes.geolocation;
+      const angle = (2 * Math.PI * i) / group.length;
+      const lat = g.lat + SPREAD_RADIUS * Math.sin(angle);
+      // Longitude degrees are shorter away from the equator
+      const lng = g.lng + (SPREAD_RADIUS * Math.cos(angle)) / Math.cos((g.lat * Math.PI) / 180);
+      const LatLng = g.constructor;
+      return { ...l, attributes: { ...l.attributes, geolocation: new LatLng(lat, lng) } };
+    });
+    return acc.concat(spread);
+  }, []);
+};
