@@ -23,7 +23,7 @@ import {
   BUSINESS_CATEGORIES_KEY,
   isBusinessPageListing,
 } from '../../../../util/businessPage';
-import { getUserPlan, isFieldAllowedForPlan } from '../../../../util/plans';
+import { getUserPlan, isFieldAllowedForPlan, LINK_FIELD_KEYS } from '../../../../util/plans';
 import { containsLink } from '../../../../util/links';
 
 // Import shared components
@@ -495,7 +495,7 @@ const EditListingDetailsPanel = props => {
               'description',
               ...listingFields
                 .filter(f => ['text', 'shortText'].includes(f.schemaType))
-                .filter(f => !['website'].includes(f.key))
+                .filter(f => !LINK_FIELD_KEYS.includes(f.key))
                 .map(f => `pub_${f.key}`),
             ];
             return textFieldNames.reduce(

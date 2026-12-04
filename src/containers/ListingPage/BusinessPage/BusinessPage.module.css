@@ -339,3 +339,32 @@
   color: var(--colorWhite);
   background-color: var(--marketplaceColor);
 }
+
+/* Plus/Pro: social media links and YouTube video link */
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.socialLink {
+  padding: 4px 12px;
+  border: 1px solid var(--colorGrey100);
+  border-radius: 16px;
+  background-color: var(--colorWhite);
+  font-size: 14px;
+  line-height: 20px;
+
+  &:hover {
+    text-decoration: none;
+    border-color: var(--marketplaceColor);
+  }
+}
+
+.videoLink {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: var(--fontWeightSemiBold);
+}

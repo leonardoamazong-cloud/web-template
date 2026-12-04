@@ -35,7 +35,7 @@ const FEATURES = {
     'PlansPage.feature.products',
     'PlansPage.feature.captions',
   ],
-  plus: ['PlansPage.feature.website'],
+  plus: ['PlansPage.feature.website', 'PlansPage.feature.socialLinks'],
   pro: ['PlansPage.feature.video', 'PlansPage.feature.featured', 'PlansPage.feature.topPlacement'],
 };
 

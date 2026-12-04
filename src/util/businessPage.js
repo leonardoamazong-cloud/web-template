@@ -24,6 +24,10 @@ export const BUSINESS_FIELD_KEYS = {
   whatWeOffer: 'whatWeOffer',
   pickupDelivery: 'pickupDelivery',
   website: 'website',
+  facebook: 'facebook',
+  instagram: 'instagram',
+  tiktok: 'tiktok',
+  youtubeVideo: 'youtubeVideo',
 };
 
 /**

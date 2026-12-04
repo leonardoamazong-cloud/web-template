@@ -12,12 +12,11 @@ import {
   getBusinessCategoryIds,
 } from '../../../util/businessPage';
 
-import { getUserPlan, VIDEO_FIELD_KEY } from '../../../util/plans';
+import { getUserPlan, LINK_FIELD_KEYS } from '../../../util/plans';
 import { stripLinks } from '../../../util/links';
 
 // Shared components
 import { NamedLink, ResponsiveImage, ExternalLink } from '../../../components';
-import { SectionYoutubeVideo } from '../../../components/CustomExtendedDataSection';
 
 // Related modules
 import { CategoryIcon } from '../../SearchPage/SearchMapPriceLabel/categoryIcons';
@@ -178,7 +177,7 @@ const BusinessPage = props => {
   const images = listing.images || [];
   const [mainImage, ...galleryImages] = images;
   const gallery = galleryImages.slice(0, Math.min(MAX_GALLERY_PHOTOS, plan.maxPhotos - 1));
-  const videoUrl = plan.video ? publicData[VIDEO_FIELD_KEY] : null;
+  const videoUrl = plan.video ? publicData[BUSINESS_FIELD_KEYS.youtubeVideo] : null;
   const captions = Object.entries(publicData.imageCaptions || {}).reduce(
     (acc, [id, caption]) => ({ ...acc, [id]: stripLinks(caption) }),
     {}
@@ -190,11 +189,22 @@ const BusinessPage = props => {
 
   const f = key => {
     const value = fieldValue(publicData, BUSINESS_FIELD_KEYS[key], listingFields);
-    return key === 'website' ? value : stripLinks(value);
+    return LINK_FIELD_KEYS.includes(BUSINESS_FIELD_KEYS[key]) ? value : stripLinks(value);
   };
+  const withProtocol = url => (url && !/^https?:\/\//.test(url) ? `https://${url}` : url);
+  // Plus and Pro: social media links
+  const socialLinks = plan.socialLinks
+    ? [
+        { key: 'facebook', label: 'Facebook' },
+        { key: 'instagram', label: 'Instagram' },
+        { key: 'tiktok', label: 'TikTok' },
+      ]
+        .map(s => ({ ...s, url: f(s.key) }))
+        .filter(s => !!s.url)
+    : [];
   const phone = f('phone');
   const website = plan.website ? f('website') : null;
-  const websiteHref = website && !/^https?:\/\//.test(website) ? `https://${website}` : website;
+  const websiteHref = withProtocol(website);
 
   return (
     <div className={css.root}>
@@ -278,7 +288,7 @@ const BusinessPage = props => {
           ) : null}
         </div>
         <aside className={css.sideColumn}>
-          {phone || website ? (
+          {phone || website || socialLinks.length > 0 || videoUrl ? (
             <div className={css.contactBox}>
               <div className={css.infoLabel}>
                 <FormattedMessage id="BusinessPage.contactTitle" />
@@ -293,19 +303,25 @@ const BusinessPage = props => {
                   {website}
                 </ExternalLink>
               ) : null}
+              {socialLinks.length > 0 ? (
+                <div className={css.socialLinks}>
+                  {socialLinks.map(s => (
+                    <ExternalLink key={s.key} className={css.socialLink} href={withProtocol(s.url)}>
+                      {s.label}
+                    </ExternalLink>
+                  ))}
+                </div>
+              ) : null}
+              {videoUrl ? (
+                <ExternalLink className={css.videoLink} href={withProtocol(videoUrl)}>
+                  <FormattedMessage id="BusinessPage.watchVideo" />
+                </ExternalLink>
+              ) : null}
             </div>
           ) : null}
           {mapSection}
         </aside>
       </div>
-
-      {videoUrl ? (
-        <SectionYoutubeVideo
-          className={css.section}
-          videoUrl={videoUrl}
-          heading={intl.formatMessage({ id: 'BusinessPage.videoTitle' })}
-        />
-      ) : null}
 
       {gallery.length > 0 ? (
         <section className={css.section}>

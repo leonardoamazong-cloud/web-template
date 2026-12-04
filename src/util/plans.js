@@ -15,6 +15,10 @@ export const PLAN_PRO = 'pro';
 // Business page listing fields that depend on the plan
 export const WEBSITE_FIELD_KEY = 'website';
 export const VIDEO_FIELD_KEY = 'youtubeVideo';
+export const SOCIAL_FIELD_KEYS = ['facebook', 'instagram', 'tiktok'];
+
+// Fields that may contain links (all others are checked for links and links are hidden)
+export const LINK_FIELD_KEYS = [WEBSITE_FIELD_KEY, VIDEO_FIELD_KEY, ...SOCIAL_FIELD_KEYS];
 
 export const PLANS = {
   [PLAN_FREE]: {
@@ -23,6 +27,7 @@ export const PLANS = {
     price: '$0',
     maxPhotos: 5,
     website: false,
+    socialLinks: false,
     video: false,
     featured: false,
   },
@@ -32,6 +37,7 @@ export const PLANS = {
     price: '$4.99',
     maxPhotos: 10,
     website: true,
+    socialLinks: true,
     video: false,
     featured: false,
   },
@@ -41,6 +47,7 @@ export const PLANS = {
     price: '$14.99',
     maxPhotos: 15,
     website: true,
+    socialLinks: true,
     video: true,
     featured: true,
   },
@@ -70,6 +77,9 @@ export const isFieldAllowedForPlan = (fieldConfig, plan) => {
   }
   if (fieldConfig?.key === VIDEO_FIELD_KEY) {
     return plan.video;
+  }
+  if (SOCIAL_FIELD_KEYS.includes(fieldConfig?.key)) {
+    return plan.socialLinks;
   }
   return true;
 };
