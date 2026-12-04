@@ -2,6 +2,7 @@
 
 .root {
   /* Layout */
+  position: relative;
   display: flex;
   flex-direction: column;
 
@@ -140,4 +141,12 @@
   font-weight: var(--fontWeightSemiBold);
   color: var(--colorWhite);
   background-color: var(--marketplaceColor);
+}
+
+/* Heart (save) button on the card image */
+.favorite {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
 }

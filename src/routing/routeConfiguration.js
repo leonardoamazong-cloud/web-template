@@ -1,5 +1,8 @@
 import React from 'react';
 import loadable from '@loadable/component';
+import { useSelector } from 'react-redux';
+
+import { getHomeArea, homeAreaSearch } from '../util/homeArea';
 
 import getPageDataLoadingAPI from '../containers/pageDataLoadingAPI';
 import NotFoundPage from '../containers/NotFoundPage/NotFoundPage';
@@ -34,6 +37,7 @@ const ProfilePage = loadable(() => import(/* webpackChunkName: "ProfilePage" */ 
 const ProfileSettingsPage = loadable(() => import(/* webpackChunkName: "ProfileSettingsPage" */ '../containers/ProfileSettingsPage/ProfileSettingsPage'));
 const RequestQuotePage = loadable(() => import(/* webpackChunkName: "RequestQuotePage" */ '../containers/RequestQuotePage/RequestQuotePage'));
 const SearchPageWithMap = loadable(() => import(/* webpackChunkName: "SearchPageWithMap" */ /* webpackPrefetch: true */  '../containers/SearchPage/SearchPageWithMap'));
+const MyAccountPage = loadable(() => import(/* webpackChunkName: "MyAccountPage" */ '../containers/MyAccountPage/MyAccountPage'));
 const PlansPage = loadable(() => import(/* webpackChunkName: "PlansPage" */ '../containers/PlansPage/PlansPage'));
 const SearchResultsPage = loadable(() => import(/* webpackChunkName: "SearchResultsPage" */ '../containers/SearchResultsPage/SearchResultsPage'));
 const SearchPageWithGrid = loadable(() => import(/* webpackChunkName: "SearchPageWithGrid" */ /* webpackPrefetch: true */  '../containers/SearchPage/SearchPageWithGrid'));
@@ -65,8 +69,12 @@ const RedirectToLandingPage = () => <NamedRedirect name="LandingPage" />;
 // with /api and if you encounter clashing routes see server/index.js if there's
 // a conflicting route defined there.
 
-// Home page: open the map search right away
-const RedirectToMap = () => <NamedRedirect name="SearchPage" />;
+// Home page: open the map search right away (at the buyer's saved area, if any)
+const RedirectToMap = () => {
+  const currentUser = useSelector(state => state.user?.currentUser);
+  const homeArea = getHomeArea(currentUser);
+  return <NamedRedirect name="SearchPage" search={homeArea ? homeAreaSearch(homeArea) : ''} />;
+};
 
 // Our routes are exact by default.
 // See behaviour from Routes.js where Route is created.
@@ -111,6 +119,14 @@ const routeConfiguration = (layoutConfig, accessControlConfig) => {
       prioritizeLibraryLoading: {
         map: isSearchPageWithMap,
       },
+    },
+    {
+      // Buyer's account: my area, saved shops and products
+      path: '/my-account',
+      name: 'MyAccountPage',
+      auth: true,
+      authPage: 'LoginPage',
+      component: MyAccountPage,
     },
     {
       // Seller plans: Free / Plus / Pro

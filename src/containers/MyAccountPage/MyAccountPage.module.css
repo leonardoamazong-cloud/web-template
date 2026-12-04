@@ -1,0 +1,131 @@
+@import '../../styles/customMediaQueries.css';
+
+.root {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 64px 24px;
+  box-sizing: border-box;
+
+  @media (--viewportMedium) {
+    padding: 48px 32px 96px 32px;
+  }
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: var(--fontWeightBold);
+}
+
+.section {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--colorGrey100);
+}
+
+.sectionTitle {
+  margin: 0;
+  padding: 0;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: var(--fontWeightBold);
+}
+
+.sectionInfo {
+  margin: 6px 0 16px 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--colorGrey700);
+}
+
+.currentArea {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+}
+
+.areaForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.locationInput {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.locationField {
+  width: 100%;
+}
+
+.saveButton {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 140px;
+  padding: 0 24px;
+}
+
+.empty {
+  margin: 12px 0 0 0;
+  color: var(--colorGrey500);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 16px 0 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (--viewportMedium) {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+.savedCard {
+  position: relative;
+}
+
+.cardLink {
+  display: block;
+  color: var(--colorGrey700);
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.imageWrapper {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--colorGrey100);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardTitle {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: var(--fontWeightSemiBold);
+}
+
+.favorite {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}

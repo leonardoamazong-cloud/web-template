@@ -21,6 +21,7 @@ import { NamedLink, ResponsiveImage, ExternalLink } from '../../../components';
 
 // Related modules
 import { CategoryIcon } from '../../SearchPage/SearchMapPriceLabel/categoryIcons';
+import FavoriteButton from '../../FavoriteButton/FavoriteButton';
 import { getCategoryColor } from '../../SearchPage/CategoryTabs/categoryColors';
 
 import css from './BusinessPage.module.css';
@@ -273,6 +274,7 @@ const BusinessPage = props => {
             <button type="button" className={css.contactButton} onClick={onContactUser}>
               <FormattedMessage id="BusinessPage.contactSeller" />
             </button>
+            <FavoriteButton listingId={listing.id.uuid} withLabel />
           </div>
         ) : null}
       </div>
@@ -348,6 +350,7 @@ const BusinessPage = props => {
             {services.map(s => (
               <li key={s.id.uuid}>
                 <ServiceCard
+                  key={s.id.uuid}
                   listing={s}
                   categories={categories}
                   isHighlighted={s.id.uuid === highlightedProductId}

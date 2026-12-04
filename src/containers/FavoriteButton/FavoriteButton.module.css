@@ -1,0 +1,46 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--boxShadowLight, 0 1px 4px rgba(0, 0, 0, 0.15));
+  color: var(--colorGrey700);
+  cursor: pointer;
+  transition: transform 0.15s ease-out;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+}
+
+.withLabel {
+  width: auto;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--colorGrey100);
+  border-radius: var(--borderRadiusMedium);
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+}
+
+.heart {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.saved {
+  color: #d4537e;
+
+  & .heart {
+    fill: currentColor;
+  }
+}

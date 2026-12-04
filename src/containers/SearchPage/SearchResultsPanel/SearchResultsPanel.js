@@ -5,6 +5,7 @@ import { propTypes } from '../../../util/types';
 import { ListingCard, PaginationLinks } from '../../../components';
 
 import { featuredFirst, getUserPlan } from '../../../util/plans';
+import FavoriteButton from '../../FavoriteButton/FavoriteButton';
 
 import css from './SearchResultsPanel.module.css';
 
@@ -86,6 +87,7 @@ const SearchResultsPanel = props => {
               renderSizes={cardRenderSizes(isMapVariant)}
               setActiveListing={setActiveListing}
               featured={getUserPlan(l.author).featured}
+              favoriteButton={<FavoriteButton listingId={l.id.uuid} />}
               linkToListing={sellerPagesByListing?.[l.id.uuid]}
               linkSearch={
                 sellerPagesByListing?.[l.id.uuid] ? `?product=${l.id.uuid}` : undefined

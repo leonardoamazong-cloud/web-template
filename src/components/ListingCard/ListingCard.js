@@ -96,6 +96,7 @@ const ListingCardImage = props => {
  * @param {boolean?} props.featured show the "Featured" badge (seller on the Pro plan)
  * @param {Object?} props.linkToListing open this listing instead (e.g. the seller's business page)
  * @param {string?} props.linkSearch query string for the link, e.g. "?product=<id>"
+ * @param {ReactNode?} props.favoriteButton heart button shown on the image
  * @returns {JSX.Element} listing card to be used in search result panel etc.
  */
 export const ListingCard = props => {
@@ -114,6 +115,7 @@ export const ListingCard = props => {
     featured = false,
     linkToListing = null,
     linkSearch,
+    favoriteButton = null,
     lazyLoadImage = true,
   } = props;
 
@@ -166,6 +168,7 @@ export const ListingCard = props => {
       to={linkSearch ? { search: linkSearch } : {}}
       ariaLabel={cardAriaLabel}
     >
+      {favoriteButton ? <div className={css.favorite}>{favoriteButton}</div> : null}
       {showListingImage ? (
         <ListingCardImage
           renderSizes={renderSizes}

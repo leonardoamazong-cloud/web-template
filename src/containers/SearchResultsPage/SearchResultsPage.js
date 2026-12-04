@@ -27,6 +27,7 @@ import {
 
 // Related components
 import TopbarContainer from '../TopbarContainer/TopbarContainer';
+import FavoriteButton from '../FavoriteButton/FavoriteButton';
 import FooterContainer from '../FooterContainer/FooterContainer';
 import { CategoryIcon } from '../SearchPage/SearchMapPriceLabel/categoryIcons';
 import { getCategoryColor } from '../SearchPage/CategoryTabs/categoryColors';
@@ -100,6 +101,7 @@ const SellerCard = ({ listing, categories }) => {
             sizes="(max-width: 767px) 100vw, 300px"
           />
         ) : null}
+        <FavoriteButton className={css.favorite} listingId={listing.id.uuid} />
       </div>
       <div className={css.cardBody}>
         <span className={css.cardTitle}>
@@ -161,6 +163,7 @@ const ProductCard = ({ listing, sellerPage, intl, config }) => {
               sizes="(max-width: 767px) 50vw, 240px"
             />
           ) : null}
+          <FavoriteButton className={css.favorite} listingId={listing.id.uuid} />
         </div>
         <div className={css.cardBody}>
           <span className={css.cardTitle}>{title}</span>

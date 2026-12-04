@@ -14,6 +14,8 @@ import { featuredFirst } from '../../../util/plans';
 
 import { NamedLink, ResponsiveImage } from '../../../components';
 
+import FavoriteButton from '../../FavoriteButton/FavoriteButton';
+
 import css from './CategoryCarousels.module.css';
 
 // Max cards per row (about 4.5 are visible at once on desktop)
@@ -136,6 +138,7 @@ const CarouselRow = props => {
                         sizes="(max-width: 767px) 70vw, (max-width: 1023px) 35vw, 25vw"
                       />
                     ) : null}
+                    <FavoriteButton className={css.favorite} listingId={listing.id.uuid} />
                   </div>
                   <p className={css.cardTitle}>{title}</p>
                   {businessName && businessName !== title ? (
