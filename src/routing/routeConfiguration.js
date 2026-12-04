@@ -65,6 +65,9 @@ const RedirectToLandingPage = () => <NamedRedirect name="LandingPage" />;
 // with /api and if you encounter clashing routes see server/index.js if there's
 // a conflicting route defined there.
 
+// Home page: open the map search right away
+const RedirectToMap = () => <NamedRedirect name="SearchPage" />;
+
 // Our routes are exact by default.
 // See behaviour from Routes.js where Route is created.
 const routeConfiguration = (layoutConfig, accessControlConfig) => {
@@ -79,8 +82,15 @@ const routeConfiguration = (layoutConfig, accessControlConfig) => {
   
   return [
     {
+      // The site opens on the map: '/' redirects to the search map page
       path: '/',
       name: 'LandingPage',
+      component: RedirectToMap,
+    },
+    {
+      // The former landing page ("Find local makers…") stays available here
+      path: '/welcome',
+      name: 'WelcomePage',
       component: LandingPage,
       loadData: pageDataLoadingAPI.LandingPage.loadData,
     },
