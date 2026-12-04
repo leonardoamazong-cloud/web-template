@@ -525,6 +525,9 @@ class SearchMapWithMapbox extends Component {
             : null;
 
           // Create component portals for correct marker containers
+          if (!portalDOMContainer) {
+            return null;
+          }
           if (isMapReadyForMarkers && m.type === 'price') {
             return ReactDOM.createPortal(
               <SearchMapPriceLabel key={key} {...compProps} config={config} />,

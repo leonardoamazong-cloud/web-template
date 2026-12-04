@@ -1,3 +1,7 @@
+import { types as sdkTypes } from '../../../util/sdkLoader';
+
+const { LatLng } = sdkTypes;
+
 /**
  * hasParentWithClassName searches class name from parent elements of given target
  * @param {Node} target - element whose parent might contain given class.
@@ -58,7 +62,6 @@ export const spreadOverlappingListings = listings => {
       const lat = g.lat + SPREAD_RADIUS * Math.sin(angle);
       // Longitude degrees are shorter away from the equator
       const lng = g.lng + (SPREAD_RADIUS * Math.cos(angle)) / Math.cos((g.lat * Math.PI) / 180);
-      const LatLng = g.constructor;
       return { ...l, attributes: { ...l.attributes, geolocation: new LatLng(lat, lng) } };
     });
     return acc.concat(spread);
