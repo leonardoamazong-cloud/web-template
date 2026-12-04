@@ -1,9 +1,11 @@
-import React, { Component, useCallback, useMemo } from 'react';
+import React, { Component, useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import debounce from 'lodash/debounce';
 import classNames from 'classnames';
 
 import { isOriginInUse } from '../../util/search';
+import { denormalisedResponseEntities } from '../../util/data';
+import { BUSINESS_CATEGORIES_KEY, resolveSellerPages } from '../../util/businessPage';
 import { parse } from '../../util/urlHelpers';
 import { createResourceLocatorString, pathByRouteName } from '../../util/routes';
 import { makeGetListingsByIdSelector } from '../../ducks/marketplaceData.duck';
@@ -27,9 +29,6 @@ import {
 
 import CategoryCarousels from './CategoryCarousels/CategoryCarousels';
 import ScrollToProductsButton from './ScrollToProductsButton/ScrollToProductsButton';
-import {
-  BUSINESS_CATEGORIES_KEY,
-} from '../../util/businessPage';
 import CategoryTabs from './CategoryTabs/CategoryTabs';
 import FilterComponent from './FilterComponent';
 import SearchMap from './SearchMap/SearchMap';
@@ -98,8 +97,8 @@ export class SearchPageComponent extends Component {
   }
 
   /**
-   * Tick or untick a category tab. Results and map markers show business pages in any of the
-   * ticked categories (pub_businessCategories=has_any:a,b). Passing null ("All") clears the ticks.
+   * Tick or untick a category tab. Results and map markers show products in any of the
+   * ticked categories (pub_categoryLevel1=a,b). Passing null ("All") clears the ticks.
    * Category params and pagination are reset.
    * @param {string|null} categoryId
    */
@@ -113,7 +112,7 @@ export class SearchPageComponent extends Component {
       [`pub_${BUSINESS_CATEGORIES_KEY}`]: businessCategories,
       ...restParams
     } = urlQueryParams;
-    const current = parseSelectedCategories(businessCategories);
+    const current = parseSelectedCategories(pub_categoryLevel1);
     const next = !categoryId
       ? []
       : current.includes(categoryId)
@@ -121,7 +120,7 @@ export class SearchPageComponent extends Component {
       : [...current, categoryId];
     const queryParams =
       next.length > 0
-        ? { ...restParams, [`pub_${BUSINESS_CATEGORIES_KEY}`]: `has_any:${next.join(',')}` }
+        ? { ...restParams, pub_categoryLevel1: next.join(',') }
         : restParams;
 
     const { routeName, pathParams } = getSearchPageResourceLocatorStringParams(
@@ -369,10 +368,8 @@ export class SearchPageComponent extends Component {
 
     const { bounds, origin } = searchParamsInURL || {};
 
-    // Ticked tabs: categories in pub_businessCategories (e.g. "has_any:3d-baski,el-isciligi")
-    const selectedBusinessCategories = parseSelectedCategories(
-      validQueryParams?.[`pub_${BUSINESS_CATEGORIES_KEY}`]
-    );
+    // Ticked tabs: categories in pub_categoryLevel1 (e.g. "3d-baski,el-isciligi")
+    const selectedBusinessCategories = parseSelectedCategories(validQueryParams?.pub_categoryLevel1);
     const categoryTabs = className => (
       <CategoryTabs
         className={className}
@@ -534,6 +531,7 @@ export class SearchPageComponent extends Component {
                   isMapVariant
                   listingTypeParam={listingTypePathParam}
                   intl={intl}
+                  sellerPagesByListing={this.props.sellerPagesByListing}
                 />
               </div>
             )}
@@ -557,6 +555,7 @@ export class SearchPageComponent extends Component {
                   isSearchMapOpenOnMobile={this.state.isSearchMapOpenOnMobile}
                   location={location}
                   listings={listings || []}
+                  sellerPagesByListing={this.props.sellerPagesByListing}
                   onMapMoveEnd={this.onMapMoveEnd}
                   onCloseAsModal={() => {
                     onManageDisableScrolling('SearchPage_map', false);
@@ -609,6 +608,26 @@ const SearchPage = props => {
     dispatch,
   ]);
 
+  // Each product opens its seller's business page: find those pages for the current results
+  const [sellerPagesByListing, setSellerPagesByListing] = useState({});
+  const listingIdsKey = (listings || []).map(l => l.id.uuid).join(',');
+  useEffect(() => {
+    if (!listingIdsKey) {
+      return;
+    }
+    let isMounted = true;
+    dispatch((_, __, sdk) =>
+      resolveSellerPages(sdk, listings, denormalisedResponseEntities)
+    ).then(pages => {
+      if (isMounted) {
+        setSellerPagesByListing(prev => ({ ...prev, ...pages }));
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [listingIdsKey]);
+
   return (
     <SearchPageAccessWrapper
       {...props}
@@ -623,6 +642,7 @@ const SearchPage = props => {
       activeListingId={activeListingId}
       onManageDisableScrolling={onManageDisableScrolling}
       onActivateListing={onActivateListing}
+      sellerPagesByListing={sellerPagesByListing}
     />
   );
 };

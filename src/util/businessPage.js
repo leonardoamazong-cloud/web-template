@@ -11,6 +11,10 @@
 // Listing type id of business pages
 export const BUSINESS_PAGE_LISTING_TYPE = 'business-page';
 
+// Listing type of products/services. The map search shows these (not business pages);
+// clicking one opens the seller's business page with the product highlighted.
+export const PRODUCT_LISTING_TYPE = 'free-listing';
+
 // Multi-select listing field (enum options = top-level category ids) with the categories
 // a seller works in. Shown as checkboxes in the listing editor.
 export const BUSINESS_CATEGORIES_KEY = 'businessCategories';

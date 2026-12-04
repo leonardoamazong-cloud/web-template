@@ -87,11 +87,15 @@ export class SearchMapComponent extends Component {
   createURLToListing(listing) {
     const routes = this.props.routeConfiguration;
 
-    const id = listing.id.uuid;
-    const slug = createSlug(listing.attributes.title);
+    // Products open their seller's business page with the product highlighted
+    const sellerPage = this.props.sellerPagesByListing?.[listing.id.uuid];
+    const target = sellerPage || listing;
+    const id = target.id.uuid;
+    const slug = createSlug(target.attributes?.title || '');
     const pathParams = { id, slug };
+    const searchParams = sellerPage ? { product: listing.id.uuid } : {};
 
-    return createResourceLocatorString('ListingPage', routes, pathParams, {});
+    return createResourceLocatorString('ListingPage', routes, pathParams, searchParams);
   }
 
   /**

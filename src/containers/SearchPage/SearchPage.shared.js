@@ -1,5 +1,5 @@
 import { SCHEMA_TYPE_ENUM, SCHEMA_TYPE_MULTI_ENUM } from '../../util/types';
-import { BUSINESS_PAGE_LISTING_TYPE, BUSINESS_CATEGORIES_KEY } from '../../util/businessPage';
+import { PRODUCT_LISTING_TYPE, BUSINESS_CATEGORIES_KEY } from '../../util/businessPage';
 import { omit } from '../../util/common';
 import { createResourceLocatorString, matchPathname } from '../../util/routes';
 import {
@@ -26,6 +26,13 @@ const validURLParamForCategoryData = (prefix, categories, level, params) => {
   const levelKey = constructQueryParamName(`${prefix}${level}`, 'public');
   const levelValue =
     typeof params?.[levelKey] !== 'undefined' ? `${params?.[levelKey]}` : undefined;
+
+  // Category tabs can tick several top-level categories: pub_categoryLevel1=a,b (matches any)
+  const multipleIds = level === 1 && levelValue?.includes(',') ? levelValue.split(',') : null;
+  if (multipleIds) {
+    const validIds = multipleIds.filter(id => categories.some(cat => cat.id === id));
+    return validIds.length > 0 ? { [levelKey]: validIds.join(',') } : {};
+  }
 
   const foundCategory = categories.find(cat => cat.id === levelValue);
   const subcategories = foundCategory?.subcategories || [];
@@ -81,12 +88,12 @@ export const omitLimitedListingFieldParams = (searchParams, filterConfigs) => {
     const currentCategories = Object.values(validNestedCategoryParamNames);
     const isForCategory = isFieldForCategory(currentCategories, foundConfig);
     const listingTypesFromParams = Object.values(validListingTypeParamNames);
-    // Without a listing type, the search page shows business pages (see SearchPage.duck.js)
+    // Without a listing type, the search page shows products (see SearchPage.duck.js)
     const currentListingType = listingTypePathParam
       ? [listingTypePathParam]
       : listingTypesFromParams.length > 0
       ? listingTypesFromParams
-      : [BUSINESS_PAGE_LISTING_TYPE];
+      : [PRODUCT_LISTING_TYPE];
     const isForListingType = isFieldForListingType(currentListingType, foundConfig);
     const searchParamMaybe =
       !foundConfig || (foundConfig && isForCategory && isForListingType)
@@ -447,13 +454,13 @@ export const pickListingFieldFilters = params => {
     : {};
 
   const { listingType: listingTypeParam } = currentPathParams;
-  // The search page shows business pages unless a listing type is given (see SearchPage.duck.js),
-  // so filters of business page fields (e.g. "Categories you work in") are valid there.
+  // The search page shows products unless a listing type is given (see SearchPage.duck.js),
+  // so filters of product fields are valid there.
   const listingTypeParamMaybe = listingTypeParam
     ? { pub_listingType: listingTypeParam }
     : searchParams.pub_listingType
     ? {}
-    : { pub_listingType: BUSINESS_PAGE_LISTING_TYPE };
+    : { pub_listingType: PRODUCT_LISTING_TYPE };
   const validListingTypeParamNames = activeListingTypes
     ? validURLParamForListingTypeData(activeListingTypes, {
         ...searchParams,

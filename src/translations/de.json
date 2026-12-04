@@ -1088,7 +1088,7 @@
   "SearchResultsPage.productsTitle": "Products ({count})",
   "SearchResultsPage.schemaTitle": "Results for \"{keywords}\" | {marketplaceName}",
   "SearchResultsPage.sellersTitle": "Sellers ({count})",
-  "SearchResultsPage.showOnMap": "Show sellers on map",
+  "SearchResultsPage.showOnMap": "Show on map",
   "SearchResultsPage.title": "Results for \"{keywords}\"",
   "SearchResultsPage.visitSeller": "Visit {seller} →",
   "SearchResultsPanel.screenreader.pagination": "Seitennavigation",

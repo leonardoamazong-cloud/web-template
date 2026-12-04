@@ -94,6 +94,8 @@ const ListingCardImage = props => {
  * @param {Function?} props.setActiveListing
  * @param {boolean?} props.showAuthorInfo
  * @param {boolean?} props.featured show the "Featured" badge (seller on the Pro plan)
+ * @param {Object?} props.linkToListing open this listing instead (e.g. the seller's business page)
+ * @param {string?} props.linkSearch query string for the link, e.g. "?product=<id>"
  * @returns {JSX.Element} listing card to be used in search result panel etc.
  */
 export const ListingCard = props => {
@@ -110,6 +112,8 @@ export const ListingCard = props => {
     setActiveListing,
     showAuthorInfo = true,
     featured = false,
+    linkToListing = null,
+    linkSearch,
     lazyLoadImage = true,
   } = props;
 
@@ -154,7 +158,12 @@ export const ListingCard = props => {
     <NamedLink
       className={classes}
       name="ListingPage"
-      params={{ id, slug }}
+      params={
+        linkToListing
+          ? { id: linkToListing.id.uuid, slug: createSlug(linkToListing.attributes?.title || '') }
+          : { id, slug }
+      }
+      to={linkSearch ? { search: linkSearch } : {}}
       ariaLabel={cardAriaLabel}
     >
       {showListingImage ? (

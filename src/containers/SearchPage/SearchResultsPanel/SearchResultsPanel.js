@@ -33,6 +33,7 @@ const SearchResultsPanel = props => {
     isMapVariant = true,
     listingTypeParam,
     intl,
+    sellerPagesByListing,
   } = props;
   const classes = classNames(rootClassName || css.root, className);
   const pageName = listingTypeParam ? 'SearchPageWithListingType' : 'SearchPage';
@@ -78,6 +79,10 @@ const SearchResultsPanel = props => {
               renderSizes={cardRenderSizes(isMapVariant)}
               setActiveListing={setActiveListing}
               featured={getUserPlan(l.author).featured}
+              linkToListing={sellerPagesByListing?.[l.id.uuid]}
+              linkSearch={
+                sellerPagesByListing?.[l.id.uuid] ? `?product=${l.id.uuid}` : undefined
+              }
             />
           </li>
         ))}
