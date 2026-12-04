@@ -35,8 +35,8 @@ const FEATURES = {
     'PlansPage.feature.products',
     'PlansPage.feature.captions',
   ],
-  plus: ['PlansPage.feature.website', 'PlansPage.feature.socialLinks'],
-  pro: ['PlansPage.feature.video', 'PlansPage.feature.featured', 'PlansPage.feature.topPlacement'],
+  plus: ['PlansPage.feature.website', 'PlansPage.feature.socialLinks', 'PlansPage.feature.video'],
+  pro: ['PlansPage.feature.featured', 'PlansPage.feature.topPlacement'],
 };
 
 const CheckIcon = () => (

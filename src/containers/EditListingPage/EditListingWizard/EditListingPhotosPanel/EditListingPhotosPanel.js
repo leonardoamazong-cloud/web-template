@@ -111,7 +111,7 @@ const EditListingPhotosPanel = props => {
             id="EditListingPhotosPanel.planInfo"
             values={{ plan: plan.name, count: plan.maxPhotos }}
           />{' '}
-          {!plan.video ? (
+          {!plan.featured ? (
             <NamedLink name="PlansPage">
               <FormattedMessage id="EditListingPhotosPanel.upgrade" />
             </NamedLink>

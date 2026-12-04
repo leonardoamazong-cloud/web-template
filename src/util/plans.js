@@ -38,7 +38,7 @@ export const PLANS = {
     maxPhotos: 10,
     website: true,
     socialLinks: true,
-    video: false,
+    video: true,
     featured: false,
   },
   [PLAN_PRO]: {
