@@ -189,8 +189,9 @@ const BusinessPage = props => {
   // The seller's plan decides how many photos are shown and whether website/video are shown
   const plan = getUserPlan(listing.author);
   const images = listing.images || [];
-  const [mainImage, ...galleryImages] = images;
-  const gallery = galleryImages.slice(0, Math.min(MAX_GALLERY_PHOTOS, plan.maxPhotos - 1));
+  const [mainImage] = images;
+  // The gallery shows every photo, the main photo first (it's also shown large at the top)
+  const gallery = images.slice(0, Math.min(MAX_GALLERY_PHOTOS + 1, plan.maxPhotos));
   const videoUrl = plan.video ? publicData[BUSINESS_FIELD_KEYS.youtubeVideo] : null;
   const captions = Object.entries(publicData.imageCaptions || {}).reduce(
     (acc, [id, caption]) => ({ ...acc, [id]: stripLinks(caption) }),
