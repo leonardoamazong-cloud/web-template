@@ -124,6 +124,7 @@ const CarouselRow = props => {
                   className={css.card}
                   name="ListingPage"
                   params={{ id: target.id.uuid, slug: createSlug(target.attributes.title) }}
+                  to={sellerPage ? { search: `?product=${listing.id.uuid}` } : {}}
                 >
                   <div className={css.imageWrapper}>
                     {image ? (

@@ -368,3 +368,9 @@
   line-height: 22px;
   font-weight: var(--fontWeightSemiBold);
 }
+
+/* The product the visitor clicked to get here */
+.serviceCardHighlighted {
+  border: 2px solid var(--marketplaceColor);
+  box-shadow: var(--boxShadowPopup);
+}

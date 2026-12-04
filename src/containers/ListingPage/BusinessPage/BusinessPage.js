@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useLocation } from 'react-router-dom';
 import classNames from 'classnames';
 
 // Utils
 import { FormattedMessage, useIntl } from '../../../util/reactIntl';
 import { denormalisedResponseEntities } from '../../../util/data';
-import { createSlug } from '../../../util/urlHelpers';
+import { createSlug, parse } from '../../../util/urlHelpers';
 import {
   BUSINESS_PAGE_LISTING_TYPE,
   BUSINESS_FIELD_KEYS,
@@ -88,7 +89,7 @@ const CategoryChips = ({ categoryIds, categories }) => (
   </ul>
 );
 
-const ServiceCard = ({ listing, categories }) => {
+const ServiceCard = ({ listing, categories, isHighlighted }) => {
   const { title, publicData } = listing.attributes;
   const categoryId = publicData?.categoryLevel1;
   const category = categories.find(c => c.id === categoryId);
@@ -97,7 +98,8 @@ const ServiceCard = ({ listing, categories }) => {
   const image = firstImage?.attributes?.variants ? firstImage : null;
   return (
     <NamedLink
-      className={css.serviceCard}
+      id={`product-${listing.id.uuid}`}
+      className={classNames(css.serviceCard, { [css.serviceCardHighlighted]: isHighlighted })}
       name="ListingPage"
       params={{ id: listing.id.uuid, slug: createSlug(title) }}
     >
@@ -157,6 +159,9 @@ const BusinessPage = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const [services, setServices] = useState([]);
+  // Coming from a product card (?product=<id>): show and highlight that product
+  const location = useLocation();
+  const highlightedProductId = parse(location?.search || '').product || null;
 
   // Links are not shown in seller-written texts (websites/videos have their own plan fields)
   const { title, description: rawDescription, publicData = {} } = listing.attributes;
@@ -167,7 +172,16 @@ const BusinessPage = props => {
   useEffect(() => {
     if (authorId) {
       dispatch(fetchSellerServices(authorId, listing.id.uuid))
-        .then(setServices)
+        .then(found => {
+          setServices(found);
+          if (highlightedProductId && found.some(l => l.id.uuid === highlightedProductId)) {
+            // Wait for the cards to render, then scroll to the products section
+            window.setTimeout(() => {
+              const el = document.getElementById(`product-${highlightedProductId}`);
+              el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+          }
+        })
         .catch(() => setServices([]));
     }
   }, [authorId?.uuid, listing.id.uuid]);
@@ -324,6 +338,25 @@ const BusinessPage = props => {
         </aside>
       </div>
 
+      {services.length > 0 ? (
+        <section className={css.section} id="products">
+          <h2 className={css.sectionTitle}>
+            <FormattedMessage id="BusinessPage.servicesTitle" />
+          </h2>
+          <ul className={css.services}>
+            {services.map(s => (
+              <li key={s.id.uuid}>
+                <ServiceCard
+                  listing={s}
+                  categories={categories}
+                  isHighlighted={s.id.uuid === highlightedProductId}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {gallery.length > 0 ? (
         <section className={css.section}>
           <div className={css.galleryHeader}>
@@ -354,21 +387,6 @@ const BusinessPage = props => {
                 </li>
               );
             })}
-          </ul>
-        </section>
-      ) : null}
-
-      {services.length > 0 ? (
-        <section className={css.section}>
-          <h2 className={css.sectionTitle}>
-            <FormattedMessage id="BusinessPage.servicesTitle" />
-          </h2>
-          <ul className={css.services}>
-            {services.map(s => (
-              <li key={s.id.uuid}>
-                <ServiceCard listing={s} categories={categories} />
-              </li>
-            ))}
           </ul>
         </section>
       ) : null}

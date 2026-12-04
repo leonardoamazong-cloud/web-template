@@ -145,7 +145,12 @@ const ProductCard = ({ listing, sellerPage, intl, config }) => {
   const target = sellerPage || listing;
   return (
     <div className={css.productCard}>
-      <NamedLink className={css.card} name="ListingPage" params={listingLinkParams(target)}>
+      <NamedLink
+        className={css.card}
+        name="ListingPage"
+        params={listingLinkParams(target)}
+        to={sellerPage ? { search: `?product=${listing.id.uuid}` } : {}}
+      >
         <div className={css.imageWrapper}>
           {image ? (
             <ResponsiveImage
