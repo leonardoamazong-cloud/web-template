@@ -13,6 +13,7 @@ import {
 } from '../../../util/businessPage';
 
 import { getUserPlan, VIDEO_FIELD_KEY } from '../../../util/plans';
+import { stripLinks } from '../../../util/links';
 
 // Shared components
 import { NamedLink, ResponsiveImage, ExternalLink } from '../../../components';
@@ -158,7 +159,9 @@ const BusinessPage = props => {
   const dispatch = useDispatch();
   const [services, setServices] = useState([]);
 
-  const { title, description, publicData = {} } = listing.attributes;
+  // Links are not shown in seller-written texts (websites/videos have their own plan fields)
+  const { title, description: rawDescription, publicData = {} } = listing.attributes;
+  const description = stripLinks(rawDescription);
   const authorId = listing.author?.id;
   const categories = config.categoryConfiguration?.categories || [];
 
@@ -176,13 +179,19 @@ const BusinessPage = props => {
   const [mainImage, ...galleryImages] = images;
   const gallery = galleryImages.slice(0, Math.min(MAX_GALLERY_PHOTOS, plan.maxPhotos - 1));
   const videoUrl = plan.video ? publicData[VIDEO_FIELD_KEY] : null;
-  const captions = publicData.imageCaptions || {};
+  const captions = Object.entries(publicData.imageCaptions || {}).reduce(
+    (acc, [id, caption]) => ({ ...acc, [id]: stripLinks(caption) }),
+    {}
+  );
 
   const categoryIds = getBusinessCategoryIds(publicData);
   const zip = publicData.location?.address;
   const memberSince = listing.author?.attributes?.createdAt;
 
-  const f = key => fieldValue(publicData, BUSINESS_FIELD_KEYS[key], listingFields);
+  const f = key => {
+    const value = fieldValue(publicData, BUSINESS_FIELD_KEYS[key], listingFields);
+    return key === 'website' ? value : stripLinks(value);
+  };
   const phone = f('phone');
   const website = plan.website ? f('website') : null;
   const websiteHref = website && !/^https?:\/\//.test(website) ? `https://${website}` : website;

@@ -59,6 +59,7 @@ import ListingPageAccessWrapper from './ListingPageAccessWrapper';
 import BusinessPage from './BusinessPage/BusinessPage';
 import SellerPageLink from './SellerPageLink';
 import { isBusinessPageListing } from '../../util/businessPage';
+import { stripLinks } from '../../util/links';
 
 import css from './ListingPage.module.css';
 
@@ -373,7 +374,7 @@ export const ListingPageComponent = props => {
               )}
             </div>
             <SellerPageLink listing={currentListing} />
-            {showDescription && <SectionText text={description} showAsIngress />}
+            {showDescription && <SectionText text={stripLinks(description)} showAsIngress />}
 
             <CustomListingFields
               publicData={publicData}

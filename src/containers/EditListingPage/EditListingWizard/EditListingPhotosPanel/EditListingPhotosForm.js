@@ -12,6 +12,7 @@ import { FormattedMessage, useIntl } from '../../../../util/reactIntl';
 import { propTypes } from '../../../../util/types';
 import { nonEmptyArray, composeValidators } from '../../../../util/validators';
 import { isUploadImageOverLimitError } from '../../../../util/errors';
+import { noLinks } from '../../../../util/links';
 import { listingImageIdentifierStrings } from '../../EditListingPage.shared';
 
 // Import shared components
@@ -85,6 +86,7 @@ const PhotoCaptions = props => {
                 placeholder={intl.formatMessage({
                   id: 'EditListingPhotosForm.captionPlaceholder',
                 })}
+                validate={noLinks(intl.formatMessage({ id: 'EditListingPhotosForm.noLinks' }))}
               />
             </li>
           );

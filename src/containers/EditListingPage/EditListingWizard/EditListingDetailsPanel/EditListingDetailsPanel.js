@@ -24,6 +24,7 @@ import {
   isBusinessPageListing,
 } from '../../../../util/businessPage';
 import { getUserPlan, isFieldAllowedForPlan } from '../../../../util/plans';
+import { containsLink } from '../../../../util/links';
 
 // Import shared components
 import { H3, ListingLink } from '../../../../components';
@@ -486,6 +487,22 @@ const EditListingDetailsPanel = props => {
             ownBusinessPage && ownBusinessPage.id.uuid !== listing?.id?.uuid ? ownBusinessPage : null
           }
           listingFieldsConfig={listingFields.filter(f => isFieldAllowedForPlan(f, plan))}
+          validate={values => {
+            // No links in free-text fields: websites and videos have their own plan-based fields
+            const message = intl.formatMessage({ id: 'EditListingDetailsForm.noLinks' });
+            const textFieldNames = [
+              'title',
+              'description',
+              ...listingFields
+                .filter(f => ['text', 'shortText'].includes(f.schemaType))
+                .filter(f => !['website'].includes(f.key))
+                .map(f => `pub_${f.key}`),
+            ];
+            return textFieldNames.reduce(
+              (errors, name) => (containsLink(values[name]) ? { ...errors, [name]: message } : errors),
+              {}
+            );
+          }}
           listingCurrency={listing?.attributes?.price?.currency}
           marketplaceCurrency={config.currency}
           marketplaceName={config.marketplaceName}
