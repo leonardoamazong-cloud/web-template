@@ -1,11 +1,13 @@
 import React from 'react';
 import classNames from 'classnames';
+import { useSelector } from 'react-redux';
 
 // Import configs and util modules
 import { FormattedMessage } from '../../../../util/reactIntl';
 import { LISTING_STATE_DRAFT } from '../../../../util/types';
 import { getListingImageMaxCount } from '../../../../util/configHelpers';
 import { isBusinessPageListing } from '../../../../util/businessPage';
+import { getUserPlan } from '../../../../util/plans';
 
 // Import shared components
 import { H3, ListingLink } from '../../../../components';
@@ -69,9 +71,15 @@ const EditListingPhotosPanel = props => {
   const isPublished = listing?.id && listing?.attributes?.state !== LISTING_STATE_DRAFT;
   const listingType = listing?.attributes?.publicData?.listingType;
   const listingTypeConfig = listingTypes.find(conf => conf.listingType === listingType);
-  const maxImages = getListingImageMaxCount(listingTypeConfig);
-  // Business pages get a short caption under each photo
+  // Business pages get a short caption under each photo, and their photo limit
+  // comes from the seller's plan (Free 5, Plus 10, Pro 15)
   const showCaptions = isBusinessPageListing(listing);
+  const currentUser = useSelector(state => state.user?.currentUser);
+  const plan = getUserPlan(currentUser);
+  const configMaxImages = getListingImageMaxCount(listingTypeConfig);
+  const maxImages = showCaptions
+    ? Math.min(configMaxImages || plan.maxPhotos, plan.maxPhotos)
+    : configMaxImages;
 
   const panelHeadingProps = isPublished
     ? {

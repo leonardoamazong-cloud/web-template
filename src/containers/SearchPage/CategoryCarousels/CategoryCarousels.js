@@ -10,6 +10,7 @@ import {
   BUSINESS_PAGE_LISTING_TYPE,
   resolveSellerPages,
 } from '../../../util/businessPage';
+import { featuredFirst } from '../../../util/plans';
 
 import { NamedLink, ResponsiveImage } from '../../../components';
 
@@ -41,7 +42,8 @@ const fetchCategoryProducts = (categoryId, config) => (dispatch, getState, sdk) 
       'fields.image': ['variants.scaled-small', 'variants.scaled-medium'],
       'limit.images': 1,
     })
-    .then(response => denormalisedResponseEntities(response))
+    // Products of Pro sellers are shown first
+    .then(response => featuredFirst(denormalisedResponseEntities(response)))
     .then(listings =>
       resolveSellerPages(sdk, listings, denormalisedResponseEntities).then(pagesByListing =>
         listings.map(listing => ({

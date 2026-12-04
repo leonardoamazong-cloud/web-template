@@ -188,3 +188,16 @@
   line-height: 20px;
   color: var(--colorGrey500);
 }
+
+.featuredBadge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--colorWhite);
+  background-color: var(--marketplaceColor);
+}

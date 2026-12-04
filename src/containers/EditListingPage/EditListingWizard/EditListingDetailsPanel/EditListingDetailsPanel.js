@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import classNames from 'classnames';
 
 // Import util modules
@@ -23,6 +23,7 @@ import {
   BUSINESS_CATEGORIES_KEY,
   isBusinessPageListing,
 } from '../../../../util/businessPage';
+import { getUserPlan, isFieldAllowedForPlan } from '../../../../util/plans';
 
 // Import shared components
 import { H3, ListingLink } from '../../../../components';
@@ -313,6 +314,9 @@ const fetchOwnBusinessPage = () => (dispatch, getState, sdk) =>
 const EditListingDetailsPanel = props => {
   const dispatch = useDispatch();
   const [ownBusinessPage, setOwnBusinessPage] = useState(null);
+  // Website and video fields depend on the seller's plan
+  const currentUser = useSelector(state => state.user?.currentUser);
+  const plan = getUserPlan(currentUser);
   useEffect(() => {
     dispatch(fetchOwnBusinessPage()).then(found => setOwnBusinessPage(found || null));
   }, []);
@@ -481,7 +485,7 @@ const EditListingDetailsPanel = props => {
           existingBusinessPage={
             ownBusinessPage && ownBusinessPage.id.uuid !== listing?.id?.uuid ? ownBusinessPage : null
           }
-          listingFieldsConfig={listingFields}
+          listingFieldsConfig={listingFields.filter(f => isFieldAllowedForPlan(f, plan))}
           listingCurrency={listing?.attributes?.price?.currency}
           marketplaceCurrency={config.currency}
           marketplaceName={config.marketplaceName}

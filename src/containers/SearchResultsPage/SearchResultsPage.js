@@ -13,6 +13,7 @@ import {
   getBusinessCategoryIds,
   resolveSellerPages,
 } from '../../util/businessPage';
+import { featuredFirst, getUserPlan } from '../../util/plans';
 import { isScrollingDisabled } from '../../ducks/ui.duck';
 
 // Shared components
@@ -63,10 +64,11 @@ const searchSellersAndProducts = (keywords, config) => (dispatch, getState, sdk)
   const productsPromise =
     productTypes.length > 0 ? query({ pub_listingType: productTypes }) : Promise.resolve([]);
 
+  // Pro (featured) sellers and their products are shown first
   return Promise.all([sellersPromise, productsPromise]).then(([sellers, products]) =>
     resolveSellerPages(sdk, products, denormalisedResponseEntities).then(sellerPageByProduct => ({
-      sellers,
-      products,
+      sellers: featuredFirst(sellers),
+      products: featuredFirst(products),
       sellerPageByProduct,
     }))
   );
@@ -100,7 +102,14 @@ const SellerCard = ({ listing, categories }) => {
         ) : null}
       </div>
       <div className={css.cardBody}>
-        <span className={css.cardTitle}>{title}</span>
+        <span className={css.cardTitle}>
+          {title}
+          {getUserPlan(listing.author).featured ? (
+            <span className={css.featuredBadge}>
+              <FormattedMessage id="BusinessPage.featured" />
+            </span>
+          ) : null}
+        </span>
         {publicData?.location?.address ? (
           <span className={css.cardMeta}>{publicData.location.address}</span>
         ) : null}

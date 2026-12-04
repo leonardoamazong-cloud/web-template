@@ -12,8 +12,11 @@ import {
   getBusinessCategoryIds,
 } from '../../../util/businessPage';
 
+import { getUserPlan, VIDEO_FIELD_KEY } from '../../../util/plans';
+
 // Shared components
 import { NamedLink, ResponsiveImage, ExternalLink } from '../../../components';
+import { SectionYoutubeVideo } from '../../../components/CustomExtendedDataSection';
 
 // Related modules
 import { CategoryIcon } from '../../SearchPage/SearchMapPriceLabel/categoryIcons';
@@ -167,9 +170,12 @@ const BusinessPage = props => {
     }
   }, [authorId?.uuid, listing.id.uuid]);
 
+  // The seller's plan decides how many photos are shown and whether website/video are shown
+  const plan = getUserPlan(listing.author);
   const images = listing.images || [];
   const [mainImage, ...galleryImages] = images;
-  const gallery = galleryImages.slice(0, MAX_GALLERY_PHOTOS);
+  const gallery = galleryImages.slice(0, Math.min(MAX_GALLERY_PHOTOS, plan.maxPhotos - 1));
+  const videoUrl = plan.video ? publicData[VIDEO_FIELD_KEY] : null;
   const captions = publicData.imageCaptions || {};
 
   const categoryIds = getBusinessCategoryIds(publicData);
@@ -178,7 +184,7 @@ const BusinessPage = props => {
 
   const f = key => fieldValue(publicData, BUSINESS_FIELD_KEYS[key], listingFields);
   const phone = f('phone');
-  const website = f('website');
+  const website = plan.website ? f('website') : null;
   const websiteHref = website && !/^https?:\/\//.test(website) ? `https://${website}` : website;
 
   return (
@@ -206,7 +212,14 @@ const BusinessPage = props => {
 
       <div className={css.headerRow}>
         <div className={css.headerMain}>
-          <h1 className={css.name}>{title}</h1>
+          <h1 className={css.name}>
+            {title}
+            {plan.featured ? (
+              <span className={css.featuredBadge}>
+                <FormattedMessage id="BusinessPage.featured" />
+              </span>
+            ) : null}
+          </h1>
           <p className={css.meta}>
             {zip ? <span>{zip}</span> : null}
             {memberSince ? (
@@ -276,6 +289,14 @@ const BusinessPage = props => {
           {mapSection}
         </aside>
       </div>
+
+      {videoUrl ? (
+        <SectionYoutubeVideo
+          className={css.section}
+          videoUrl={videoUrl}
+          heading={intl.formatMessage({ id: 'BusinessPage.videoTitle' })}
+        />
+      ) : null}
 
       {gallery.length > 0 ? (
         <section className={css.section}>
