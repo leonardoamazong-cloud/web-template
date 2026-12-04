@@ -85,12 +85,15 @@ export const isFieldAllowedForPlan = (fieldConfig, plan) => {
 };
 
 /**
- * Sort helper: listings whose author has a featured (Pro) plan come first.
+ * Sort helper: Pro sellers first, then Plus, then Free. Order within a plan is kept.
  *
  * @param {Array<Object>} listings listings with author
  * @returns {Array<Object>} new array
  */
-export const featuredFirst = listings =>
-  [...listings].sort(
-    (a, b) => Number(getUserPlan(b.author).featured) - Number(getUserPlan(a.author).featured)
-  );
+export const featuredFirst = listings => {
+  const rank = listing => PLAN_ORDER.indexOf(getUserPlan(listing.author).id);
+  return listings
+    .map((listing, index) => ({ listing, index }))
+    .sort((a, b) => rank(b.listing) - rank(a.listing) || a.index - b.index)
+    .map(({ listing }) => listing);
+};
