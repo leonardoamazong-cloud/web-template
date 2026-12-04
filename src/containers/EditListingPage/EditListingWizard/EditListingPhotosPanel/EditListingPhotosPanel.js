@@ -10,7 +10,7 @@ import { isBusinessPageListing } from '../../../../util/businessPage';
 import { getUserPlan } from '../../../../util/plans';
 
 // Import shared components
-import { H3, ListingLink } from '../../../../components';
+import { H3, ListingLink, NamedLink } from '../../../../components';
 
 // Import modules from this directory
 import EditListingPhotosForm, { imageUuid } from './EditListingPhotosForm';
@@ -105,6 +105,19 @@ const EditListingPhotosPanel = props => {
         <FormattedMessage id={panelHeadingProps.id} values={{ ...panelHeadingProps.values }} />
       </H3>
 
+      {showCaptions ? (
+        <p className={css.planInfo}>
+          <FormattedMessage
+            id="EditListingPhotosPanel.planInfo"
+            values={{ plan: plan.name, count: plan.maxPhotos }}
+          />{' '}
+          {!plan.video ? (
+            <NamedLink name="PlansPage">
+              <FormattedMessage id="EditListingPhotosPanel.upgrade" />
+            </NamedLink>
+          ) : null}
+        </p>
+      ) : null}
       <EditListingPhotosForm
         className={css.form}
         disabled={disabled}
