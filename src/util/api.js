@@ -151,3 +151,10 @@ export const createUserWithIdp = body => {
 export const deleteUserAccount = body => {
   return post('/api/delete-account', body);
 };
+
+// Post a buyer review for a seller's business page.
+//
+// See `server/api/reviews.js`. Body: { businessPageId, rating, text }
+export const postReview = body => {
+  return post('/api/reviews', body);
+};

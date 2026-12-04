@@ -22,6 +22,8 @@ import { NamedLink, ResponsiveImage, ExternalLink } from '../../../components';
 // Related modules
 import { CategoryIcon } from '../../SearchPage/SearchMapPriceLabel/categoryIcons';
 import FavoriteButton from '../../FavoriteButton/FavoriteButton';
+
+import ReviewsSection, { RatingSummary } from './ReviewsSection';
 import { getCategoryColor } from '../../SearchPage/CategoryTabs/categoryColors';
 
 import css from './BusinessPage.module.css';
@@ -160,6 +162,10 @@ const BusinessPage = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const [services, setServices] = useState([]);
+  const [rating, setRating] = useState({
+    ratingAverage: listing.attributes.metadata?.ratingAverage || 0,
+    ratingCount: listing.attributes.metadata?.ratingCount || 0,
+  });
   // Coming from a product card (?product=<id>): show and highlight that product
   const location = useLocation();
   const highlightedProductId = parse(location?.search || '').product || null;
@@ -267,6 +273,7 @@ const BusinessPage = props => {
               </span>
             ) : null}
           </p>
+          <RatingSummary average={rating.ratingAverage} count={rating.ratingCount} />
           <CategoryChips categoryIds={categoryIds} categories={categories} />
         </div>
         {!isOwnListing ? (
@@ -394,6 +401,13 @@ const BusinessPage = props => {
           </ul>
         </section>
       ) : null}
+
+      <ReviewsSection
+        listing={listing}
+        isOwnListing={isOwnListing}
+        onContactUser={onContactUser}
+        onRatingChange={setRating}
+      />
 
       <div className={classNames(css.section, css.authorSection)}>{authorSection}</div>
     </div>
